@@ -29,6 +29,7 @@
 #include <cstdio>
 #include <iostream>
 #include <limits>
+#include <sstream>
 #include <string>
 #include <vector>
 
@@ -53,11 +54,14 @@ int fineTuning(unsigned int minK, unsigned int maxK, const std::vector<TSample> 
         double start = elapsedTime();
 
         double accuracy = crossValidation.validate(k);
-        std::cout<<"K: "<<k<<" Accuracy: "<<accuracy * 100<<"% completed in "<<elapsedTime() - start<<" seconds"<<std::endl;
+        // Se compone la línea entera y se escribe de una vez, para que no se mezcle con la de otro hilo.
+        std::ostringstream linea;
+        linea<<"K: "<<k<<" Accuracy: "<<accuracy * 100<<"% completed in "<<elapsedTime() - start<<" seconds"<<std::endl;
+        std::cout<<linea.str()<<std::flush;
 
         #pragma omp critical 
         {
-            if(accuracy > bestAccuracy)
+            if(accuracy > bestAccuracy || (accuracy == bestAccuracy && k < bestK)) // empate: el k menor, como la secuencial
             {
                 bestAccuracy = accuracy;
                 bestK = k;
