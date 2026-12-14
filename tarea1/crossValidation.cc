@@ -25,7 +25,6 @@ double CrossValidation::validate(unsigned int k) const
 {
     double accuracy = 0.0;
     std::cout<<"Starting "<<this->getName()<<std::endl;
-    #pragma omp parallel for reduction(+:accuracy)
     for(int fold=0;fold<this->folds;fold++)
     {
         std::vector<TSample> train, test;
