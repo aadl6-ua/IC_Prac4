@@ -3,3 +3,8 @@ tarea0/hola_omp
 *.o
 .DS_Store
 compile_flags.txt
+# kNN: lo genera run_all.sh
+resultados/
+*-ubyte
+*-ubyte.gz
+__pycache__/

@@ -8,8 +8,8 @@ Paralelización con OpenMP del clasificador kNN del profesorado (el mismo de la 
 - `knn2/`: código del profesorado sin modificar, más:
   - `knn_seq.cpp`: versión secuencial de referencia con el tamaño del problema como parámetro.
   - `knn_omp_bucles.cpp`: estrategia basada en bucles (Tarea 1).
-  - `knn_omp_tareas.cpp`: estrategia basada en tareas (Tarea 2).
   - `CMakeLists.txt`: compila todas las versiones con `-O2` y añade OpenMP a las versiones paralelas.
+- `tarea2/`: estrategia basada en tareas (Tarea 2), autocontenida como en la Práctica 3. `tarea2/knn2/` lleva su propia copia del código, `knn_omp_tareas.cpp` y `run_all.sh`, que compila, verifica, mide y dibuja de una vez (`cd tarea2/knn2 && bash run_all.sh`). En `tarea2/README.md` están el diseño y la justificación.
 
 ## Compilar
 

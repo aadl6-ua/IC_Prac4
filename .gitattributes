@@ -1,0 +1,4 @@
+# Siempre LF: los scripts se ejecutan en Linux (sala de prácticas)
+* text=auto eol=lf
+*.pdf binary
+*.png binary
