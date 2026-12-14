@@ -47,7 +47,7 @@ int fineTuning(unsigned int minK, unsigned int maxK, const std::vector<TSample> 
 
     unsigned int bestK = minK;
     double bestAccuracy = 0.0;
-    #pragma omp parallel for schedule(dynamic)
+    #pragma omp parallel for schedule(runtime) // planificación elegida con OMP_SCHEDULE
     for(int k = minK; k <= maxK; k++)
     {
         std::cout<<"Testing k "<<k<<std::endl;
